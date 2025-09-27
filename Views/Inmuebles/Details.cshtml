@@ -1,0 +1,33 @@
+@model InmoPortal.Models.Inmueble
+@{
+    ViewData["Title"] = "Detalle de Inmueble";
+}
+
+<h2>@Model.Titulo</h2>
+<p>@Model.Ciudad - @Model.Direccion</p>
+<p>Precio: @Model.Precio</p>
+
+<hr />
+
+<a asp-action="AgendarVisita" asp-route-id="@Model.Id" class="btn btn-primary">Agendar Visita</a>
+
+@if (!(bool)ViewBag.ReservaActiva)
+{
+    <form asp-action="Reservar" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-success">Reservar ahora (48h)</button>
+    </form>
+}
+else
+{
+    <p class="text-danger">Ya existe una reserva activa para este inmueble.</p>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
