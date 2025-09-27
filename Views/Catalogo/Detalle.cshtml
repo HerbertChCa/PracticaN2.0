@@ -1,0 +1,23 @@
+@model InmoPortal.Models.Inmueble
+@{
+    ViewData["Title"] = "Detalle";
+}
+
+<h2>@Model.Titulo</h2>
+<p><b>Ciudad:</b> @Model.Ciudad</p>
+<p><b>Dirección:</b> @Model.Direccion</p>
+<p><b>Tipo:</b> @Model.Tipo</p>
+<p><b>Precio:</b> @Model.Precio</p>
+<p><b>Dormitorios:</b> @Model.Dormitorios</p>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<form asp-action="AgendarVisita" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-primary">Agendar Visita</button>
+</form>
+
+<a asp-action="Index">Volver</a>
