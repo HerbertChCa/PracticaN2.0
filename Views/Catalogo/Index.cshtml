@@ -1,0 +1,65 @@
+@model InmoPortal.Models.CatalogoFiltroViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+<h2>Catálogo de Inmuebles</h2>
+
+<form method="get">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    
+    <label>Ciudad:</label>
+    <input type="text" name="Ciudad" value="@Model.Ciudad" />
+
+    <label>Tipo:</label>
+    <input type="text" name="Tipo" value="@Model.Tipo" />
+
+    <label>Precio Mínimo:</label>
+    <input type="number" name="PrecioMin" value="@Model.PrecioMin" />
+
+    <label>Precio Máximo:</label>
+    <input type="number" name="PrecioMax" value="@Model.PrecioMax" />
+
+    <label>Dormitorios >=</label>
+    <input type="number" name="Dormitorios" value="@Model.Dormitorios" />
+
+    <button type="submit">Filtrar</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Ciudad</th>
+            <th>Tipo</th>
+            <th>Precio</th>
+            <th>Dormitorios</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model.Inmuebles)
+        {
+            <tr>
+                <td>@i.Titulo</td>
+                <td>@i.Ciudad</td>
+                <td>@i.Tipo</td>
+                <td>@i.Precio</td>
+                <td>@i.Dormitorios</td>
+                <td><a asp-action="Detalle" asp-route-id="@i.Id">Ver Detalle</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    Página @Model.Pagina de @Model.TotalPaginas
+    @if (Model.Pagina > 1)
+    {
+        <a asp-action="Index" asp-route-Pagina="@(Model.Pagina - 1)">Anterior</a>
+    }
+    @if (Model.Pagina < Model.TotalPaginas)
+    {
+        <a asp-action="Index" asp-route-Pagina="@(Model.Pagina + 1)">Siguiente</a>
+    }
+</div>
