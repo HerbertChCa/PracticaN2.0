@@ -24,3 +24,13 @@ else
     </li>
 }
 </ul>
+@{
+    var ultimoId = Context.Session.GetInt32("UltimoInmuebleId");
+    var ultimoTitulo = Context.Session.GetString("UltimoInmuebleTitulo");
+}
+@if (ultimoId.HasValue && !string.IsNullOrEmpty(ultimoTitulo))
+{
+    <a href="@Url.Action("Details", "Inmuebles", new { id = ultimoId.Value })">
+        Volver a @ultimoTitulo
+    </a>
+}
